@@ -1,0 +1,16 @@
+bin/
+obj/
+.vscode/
+*.user
+*.suo
+*.vs
+packages/
+*.nupkg
+**/*.log
+**/Releases/
+**/artifacts/
+build.ps1
+build.bat
+*.exe
+*.pdb
+.env

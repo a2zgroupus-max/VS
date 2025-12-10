@@ -1,0 +1,18 @@
+{
+  "name": "a2z-discharge-creator-electron",
+  "version": "0.1.0",
+  "description": "Electron wrapper for A2Z Discharge Creator web UI snapshot",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "start-offline": "electron .",
+    "pack": "electron-packager . A2ZDischargeCreator --platform=win32 --arch=x64 --out=dist --overwrite",
+    "pack-offline": "electron-packager . A2ZDischargeCreator --platform=win32 --arch=x64 --out=dist --overwrite"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^25.0.0",
+    "electron-packager": "^16.0.0"
+  }
+}
