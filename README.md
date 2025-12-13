@@ -36,16 +36,46 @@ If you have a valid EXE and want to inspect or decompile it (for code recovery o
 
 Note: The decompilation script will attempt to install `ilspycmd` as a dotnet global tool if needed, but the machine must have the .NET SDK installed. If the EXE is native (C/C++), ILSpy won't decompile it; use native tools like Ghidra, IDA, or RetDec instead.
 
+## Distribution
+
+**→ [See DISTRIBUTION.md](DISTRIBUTION.md) for end-user installation and usage guides.**
+
+The standalone installer (`A2ZDischargeCreator-Setup.exe`) is available on [GitHub Releases](https://github.com/a2zgroupus-max/VS/releases) and includes:
+- Windows x64 (7 SP1 or later)
+- Bundled web assets (React, Babel, html2pdf.js) — no internet required
+- Automatic updates via GitHub Releases
+- Code-signing infrastructure ready (add GitHub Secrets to enable)
+
 ## Tests and CI
 
-The scaffold includes a basic xUnit test project and a GitHub Actions workflow for build and test automation.
+The project includes:
+- **xUnit test suite** with automated test runner
+- **GitHub Actions CI/CD** workflow for build, test, and package automation
+- **Code signing support** (osslsigncode + Authenticode)
+- **Electron packager** for cross-platform desktop app
 
- 
--## Next steps
+See [.github/workflows/ci.yml](.github/workflows/ci.yml) for automation details.
 
-- Provide the original download URL for the EXE or upload a valid binary.
-- Confirm which language and features you want if you prefer a different stack (Python/Node/C# GUI).
-- If you want me to attempt decompilation, confirm you'll provide a valid EXE, or allow me to re-download it.
+## Decompilation & Analysis Tools
+
+The repository includes utilities for analyzing and decompiling the original EXE (with appropriate permissions):
+
+### Verify EXE
+```powershell
+./scripts/verify-exe.ps1 -Url 'https://example.com/path/to/A2Z Discharge Creator.exe'
+```
+
+### Analyze EXE
+```powershell
+./scripts/analyze-exe.ps1 -ExePath 'C:\Path\To\A2Z Discharge Creator.exe'
+```
+
+### Decompile EXE
+```powershell
+./scripts/decompile-exe.ps1 -ExePath 'C:\Path\To\A2Z Discharge Creator.exe' -OutDir '.\decompiled'
+```
+
+**Note**: Decompilation requires .NET SDK and valid permissions for the binary.
 
 ## Web UI snapshot and Electron wrapper
 
