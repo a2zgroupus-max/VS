@@ -87,3 +87,33 @@ jobs:
         with:
           name: electron-windows
           path: electron/dist/A2ZDischargeCreator-win32-x64
+
+  sign-installer:
+    name: Sign Windows Installer
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && secrets.CODE_SIGNING_CERT != ''
+    needs: package-windows
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install signing tool
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y osslsigncode
+      - name: Download Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: electron-windows
+          path: electron/dist/A2ZDischargeCreator-win32-x64
+      - name: Sign installer
+        env:
+          CERT_BASE64: ${{ secrets.CODE_SIGNING_CERT }}
+          CERT_PASSWORD: ${{ secrets.CODE_SIGNING_PASSWORD }}
+        run: |
+          echo "$CERT_BASE64" | base64 -d > /tmp/cert.pfx
+          ./scripts/sign-installer.sh electron/dist/A2ZDischargeCreator-Setup.exe /tmp/cert.pfx "$CERT_PASSWORD"
+          rm /tmp/cert.pfx
+      - name: Upload signed installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: electron-windows-signed
+          path: electron/dist/A2ZDischargeCreator-Setup.exe
