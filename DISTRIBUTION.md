@@ -61,10 +61,23 @@ The installer includes all required web assets (React, Babel, html2pdf.js) bundl
 
 ### Package Managers (Optional)
 
-To make the installer available via Windows package managers (Winget, Chocolatey), submit to:
+To make the installer available via Windows package managers (Winget, Chocolatey), use the manifests in the [packages/](packages/) directory.
 
-- **Winget Community Repo**: https://github.com/microsoft/winget-pkgs
-- **Chocolatey Community**: https://community.chocolatey.org/packages
+#### Windows Package Manager (Winget)
+- **Installation**: `winget install A2ZGroupUS.A2ZDischargeCreator`
+- **Status**: Manifests ready — see [packages/README.md](packages/README.md) for submission steps
+- **Submission**: Fork microsoft/winget-pkgs and create PR (1-2 week approval)
+
+#### Chocolatey
+- **Installation**: `choco install a2z-discharge-creator`
+- **Status**: Manifests ready — see [packages/README.md](packages/README.md) for submission steps
+- **Submission**: Use Chocolatey API to push package (1-2 day approval)
+
+#### Helper Script
+```bash
+./scripts/register-package-managers.sh
+```
+This interactive script provides step-by-step guidance for registering with both package managers.
 
 ---
 
