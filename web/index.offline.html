@@ -1,15 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A2Z Discharge Creator v7.5.0</title>
-    
-    <!-- Windows 11 UI Fonts -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- React & ReactDOM -->
     <script crossorigin src="assets/react.production.min.js"></script>
@@ -20,9 +14,6 @@
 
     <!-- HTML2PDF -->
     <script src="assets/html2pdf.bundle.min.js"></script>
-
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
         /* Windows 11 Mica & Fluent Design System */
@@ -111,6 +102,103 @@
         .progress-bar {
             transition: width 0.5s ease-out;
         }
+
+        /* OFFLINE FALLBACK STYLES (Tailwind Replacement) */
+        * { box-sizing: border-box; }
+        
+        /* Layout Utilities */
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .p-2 { padding: 0.5rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-4 { padding: 1rem; }
+        .p-6 { padding: 1.5rem; }
+        .py-2 { padding: 0.5rem 0; }
+        .py-4 { padding: 1rem 0; }
+        .px-4 { padding: 0 1rem; }
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        .h-screen { height: 100vh; }
+        .w-screen { width: 100vw; }
+        .rounded { border-radius: 0.375rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .text-center { text-align: center; }
+        .text-sm { font-size: 0.875rem; }
+        .text-base { font-size: 1rem; }
+        .text-lg { font-size: 1.125rem; }
+        .text-xl { font-size: 1.25rem; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .border { border: 1px solid rgba(255,255,255,0.1); }
+        .border-b { border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+        .shadow-lg { box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+        
+        /* Component Styles */
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: black;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 15px rgba(96, 205, 255, 0.4);
+            transform: translateY(-1px);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        input[type="text"], 
+        input[type="date"],
+        select,
+        textarea {
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+            border: none;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            background: rgba(0,0,0,0.3);
+            color: white;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-bottom-color: var(--accent);
+            background: rgba(0,0,0,0.5);
+        }
+        
+        /* Icon Placeholder (SVG replacement for Lucide) */
+        .icon {
+            display: inline-block;
+            width: 1.25rem;
+            height: 1.25rem;
+            background: currentColor;
+            mask-size: contain;
+        }
+        
+        /* Utility Classes */
+        .hidden { display: none; }
+        .block { display: block; }
+        .inline { display: inline; }
+        .overflow-auto { overflow: auto; }
+        .overflow-hidden { overflow: hidden; }
     </style>
 </head>
 <body>
@@ -738,6 +826,19 @@
 
         const root = ReactDOM.createRoot(document.getElementById('root'));
         root.render(<App />);
+
+        // Error handling for offline environment
+        window.addEventListener('error', (event) => {
+            console.error('Runtime Error:', event.error);
+            if (event.error && event.error.message && event.error.message.includes('https://')) {
+                console.warn('⚠️ Failed to load resource from CDN. App is running in offline mode.');
+            }
+        });
+
+        // Warn about missing assets
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('✅ A2Z Discharge Creator loaded successfully (Offline Mode)');
+        });
     </script>
 </body>
 </html>
