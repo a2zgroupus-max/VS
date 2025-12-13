@@ -7,7 +7,10 @@
     "start": "electron .",
     "start-offline": "electron .",
     "pack": "electron-packager . A2ZDischargeCreator --platform=win32 --arch=x64 --out=dist --overwrite",
-    "pack-offline": "electron-packager . A2ZDischargeCreator --platform=win32 --arch=x64 --out=dist --overwrite"
+    "pack-offline": "electron-packager . A2ZDischargeCreator --platform=win32 --arch=x64 --out=dist --overwrite",
+    "pack:linux": "electron-packager . A2ZDischargeCreator --platform=linux --arch=x64 --out=dist --overwrite",
+    "pack:win": "electron-packager . A2ZDischargeCreator --platform=win32 --arch=x64 --out=dist --overwrite",
+    "pack:all": "npm run pack:linux && npm run pack:win"
   },
   "author": "",
   "license": "MIT",
@@ -16,3 +19,5 @@
     "electron-packager": "^16.0.0"
   }
 }
+
+
