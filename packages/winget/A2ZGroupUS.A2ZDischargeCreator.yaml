@@ -1,0 +1,36 @@
+PackageIdentifier: A2ZGroupUS.A2ZDischargeCreator
+PackageVersion: 0.1.0
+PackageName: A2Z Discharge Creator
+Publisher: A2Z Group US
+PublisherUrl: https://github.com/a2zgroupus-max/VS
+PublisherSupportUrl: https://github.com/a2zgroupus-max/VS/issues
+PrivacyUrl: https://github.com/a2zgroupus-max/VS/blob/feature/automation-accept-all-etag-tests/LICENSE
+Author: A2Z Group US
+Homepage: https://github.com/a2zgroupus-max/VS
+Description: A2Z Discharge Creator is an Electron-based desktop application for generating medical discharge summaries offline. All required web assets (React, Babel, html2pdf.js) are bundled locally, enabling full functionality without internet connectivity.
+License: MIT
+LicenseUrl: https://raw.githubusercontent.com/a2zgroupus-max/VS/feature/automation-accept-all-etag-tests/LICENSE
+ReleaseNotes: Initial release with offline capability, code-signing infrastructure, and cross-platform support.
+ReleaseNotesUrl: https://github.com/a2zgroupus-max/VS/blob/feature/automation-accept-all-etag-tests/CHANGELOG.md
+ShortDescription: Generate medical discharge summaries offline with Electron and React.
+Moniker: a2zdischarge
+Tags:
+  - discharge
+  - medical
+  - generator
+  - electron
+  - offline
+  - react
+Installers:
+  - Architecture: x64
+    InstallerType: exe
+    InstallerUrl: https://github.com/a2zgroupus-max/VS/releases/download/v0.1.0-9cff060/A2ZDischargeCreator-Setup.exe
+    InstallerSha256: aa87a143095848cbd0a510d7cb3fbacf2dae9150265e0ea9370877aeeb0c8987
+    InstallerSwitches:
+      Silent: /S
+      SilentWithProgress: /S
+    InstallMode: silent
+    Scope: machine
+    UpgradeBehavior: install
+ManifestType: singleton
+ManifestVersion: 1.4.0

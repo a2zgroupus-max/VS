@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>a2z-discharge-creator</id>
+    <version>0.1.0</version>
+    <title>A2Z Discharge Creator</title>
+    <authors>A2Z Group US</authors>
+    <owners>A2Z Group US</owners>
+    <projectUrl>https://github.com/a2zgroupus-max/VS</projectUrl>
+    <licenseUrl>https://raw.githubusercontent.com/a2zgroupus-max/VS/feature/automation-accept-all-etag-tests/LICENSE</licenseUrl>
+    <projectSourceUrl>https://github.com/a2zgroupus-max/VS</projectSourceUrl>
+    <bugTrackerUrl>https://github.com/a2zgroupus-max/VS/issues</bugTrackerUrl>
+    <description>A2Z Discharge Creator is an Electron-based desktop application for generating medical discharge summaries offline. All required web assets (React, Babel, html2pdf.js) are bundled locally, enabling full functionality without internet connectivity.
+    
+Features:
+- Offline operation (no internet required after installation)
+- Cross-platform support (Windows x64)
+- Fast discharge summary generation
+- Export to PDF or plain text
+- Automatic installation to Program Files
+- Clean uninstall via Control Panel</description>
+    <summary>Generate medical discharge summaries offline with Electron and React.</summary>
+    <tags>discharge medical generator electron offline react healthcare</tags>
+    <releaseNotes>Initial release with offline capability, code-signing infrastructure, and cross-platform support. See https://github.com/a2zgroupus-max/VS/blob/feature/automation-accept-all-etag-tests/CHANGELOG.md</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
