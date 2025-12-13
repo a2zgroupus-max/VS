@@ -86,6 +86,7 @@ This interactive script provides step-by-step guidance for registering with both
 - Report issues on GitHub: https://github.com/a2zgroupus-max/VS/issues
 - Check the [README](README.md) for build/development instructions
 - See [CHANGELOG](CHANGELOG.md) for version history
+- **Troubleshooting**: See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for common issues and solutions
 
 ---
 

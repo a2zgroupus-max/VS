@@ -1,6 +1,15 @@
 # A2Z Discharge Creator
 
-This repository contains a simple scaffold for a console-based A2Z Discharge Creator. It also includes scripts to help verify and redownload the original `A2Z Discharge Creator.exe` if you have a download URL.
+**Status**: ✅ Ready for Distribution  
+**Latest Version**: 0.1.0 (Offline-capable Electron app)  
+**Download**: [GitHub Releases](https://github.com/a2zgroupus-max/VS/releases)
+
+## Quick Links
+
+- **📥 Installation**: See [DISTRIBUTION.md](DISTRIBUTION.md) for Windows installer & setup
+- **🆘 Troubleshooting**: See [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for common issues
+- **📦 Package Managers**: See [PACKAGE-MANAGERS.md](PACKAGE-MANAGERS.md) for Winget/Chocolatey registration
+- **📝 Changelog**: See [CHANGELOG.md](CHANGELOG.md) for version history
 
 ## Quickstart
 
